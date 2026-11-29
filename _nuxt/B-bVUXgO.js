@@ -1,0 +1,1 @@
+import{c as e,u as t}from"./ZUHcBbWb.js";import{t as n}from"./Ch8OPOP6.js";var r=e(()=>{let e=n();if(e.access||e.init(),!e.isAuthorized)return t(`/login`)});export{r as default};
