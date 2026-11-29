@@ -3,9 +3,11 @@ import { computed, onMounted, ref } from 'vue'
 import { publicPath } from '~/utils/publicPath.js'
 import { useAuthStore } from '~/stores/auth.js'
 import { useCatalogStore } from '~/stores/catalog.js'
+import { useUserStore } from '~/stores/user.js'
 
 const authStore = useAuthStore()
 const catalogStore = useCatalogStore()
+const userStore = useUserStore()
 
 const isMounted = ref(false)
 
@@ -37,7 +39,7 @@ onMounted(() => {
     <div class="sidebar__personal">
       <NuxtLink v-if="!showAuthorized" class="sidebar__login" to="/login">Войти</NuxtLink>
       <template v-else>
-        <p class="sidebar__personalName">{{ authStore.userName }}</p>
+        <p class="sidebar__personalName">{{ userStore.userName }}</p>
         <NuxtLink class="sidebar__icon" to="/favorites" aria-label="Избранные треки">
           <svg>
             <use :href="publicPath('img/icon/sprite.svg#icon-like')"></use>

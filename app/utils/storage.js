@@ -41,7 +41,6 @@ export function saveTokens(access, refresh) {
 export function clearTokens() {
   remove(ACCESS_KEY)
   remove(REFRESH_KEY)
-  remove(USER_KEY)
 }
 
 export function readUser() {
@@ -56,4 +55,8 @@ export function readUser() {
 
 export function saveUser(user) {
   write(USER_KEY, JSON.stringify(user || null))
+}
+
+export function clearUser() {
+  remove(USER_KEY)
 }
