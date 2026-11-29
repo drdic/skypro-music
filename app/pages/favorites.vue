@@ -10,11 +10,6 @@ definePageMeta({
   title: 'Мои треки',
 })
 
-useHead({
-  title: 'Мои треки | Skypro.Music',
-  meta: [{ name: 'description', content: 'Ваши любимые треки в Skypro.Music' }],
-})
-
 const router = useRouter()
 const authStore = useAuthStore()
 const catalogStore = useCatalogStore()

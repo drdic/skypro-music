@@ -6,11 +6,6 @@ definePageMeta({
   title: 'Главная',
 })
 
-useHead({
-  title: 'Главная | Skypro.Music',
-  meta: [{ name: 'description', content: 'Слушайте треки онлайн в Skypro.Music' }],
-})
-
 const catalogStore = useCatalogStore()
 
 const { data, pending, error } = await useAsyncData('tracks', () => catalogStore.fetchTracks())
