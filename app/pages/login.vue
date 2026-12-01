@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '~/stores/auth.js'
 
 definePageMeta({
-  layout: 'auth',
+  authPage: true,
   title: 'Вход',
 })
 
@@ -26,28 +26,14 @@ async function handleSubmit(payload) {
   const password = String(payload.password || '')
 
   if (!email || !password) {
-    throw showError({
-      statusCode: 400,
-      statusMessage: 'Некорректные данные',
-      message: 'Заполните email и пароль',
-      fatal: true,
-    })
-  }
-
-  if (!email.includes('@') || email.length < 5) {
-    errorMessage.value = 'Введите корректный email'
-    return
-  }
-
-  if (password.length < 6) {
-    errorMessage.value = 'Пароль должен содержать минимум 6 символов'
+    errorMessage.value = 'Заполните почту и пароль'
     return
   }
 
   const success = await authStore.login(email, password)
 
   if (!success) {
-    errorMessage.value = authStore.error || 'Не удалось войти. Проверьте email и пароль'
+    errorMessage.value = authStore.error || 'Не удалось войти. Проверьте почту и пароль'
     return
   }
 

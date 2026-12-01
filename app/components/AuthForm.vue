@@ -18,6 +18,10 @@ const props = defineProps({
 
 const emit = defineEmits(['submit'])
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const USERNAME_PATTERN = /^[A-Za-z0-9@./+\-_]{3,}$/
+const MIN_PASSWORD_LENGTH = 6
+
 const isSignup = computed(() => props.mode === 'signup')
 
 const form = reactive({
@@ -27,14 +31,79 @@ const form = reactive({
   username: '',
 })
 
+const fieldErrors = reactive({
+  email: '',
+  username: '',
+  password: '',
+  confirmPassword: '',
+})
+
 const errorText = computed(() => props.errorMessage)
 
+function resetErrors() {
+  fieldErrors.email = ''
+  fieldErrors.username = ''
+  fieldErrors.password = ''
+  fieldErrors.confirmPassword = ''
+}
+
+function validate() {
+  resetErrors()
+
+  const email = form.email.trim()
+  const username = form.username.trim()
+  const password = form.password
+  const confirmPassword = form.confirmPassword
+
+  let valid = true
+
+  if (!email) {
+    fieldErrors.email = 'Заполните почту'
+    valid = false
+  } else if (!EMAIL_PATTERN.test(email)) {
+    fieldErrors.email = 'Введите корректный email'
+    valid = false
+  }
+
+  if (isSignup.value) {
+    if (!username) {
+      fieldErrors.username = 'Заполните имя'
+      valid = false
+    } else if (!USERNAME_PATTERN.test(username)) {
+      fieldErrors.username = 'Латинские буквы, цифры и символы @ . / + - _ (минимум 3 знака)'
+      valid = false
+    }
+  }
+
+  if (!password.trim()) {
+    fieldErrors.password = 'Заполните пароль'
+    valid = false
+  } else if (password.length < MIN_PASSWORD_LENGTH) {
+    fieldErrors.password = `Пароль должен содержать минимум ${MIN_PASSWORD_LENGTH} символов`
+    valid = false
+  }
+
+  if (isSignup.value) {
+    if (!confirmPassword.trim()) {
+      fieldErrors.confirmPassword = 'Повторите пароль'
+      valid = false
+    } else if (confirmPassword !== password) {
+      fieldErrors.confirmPassword = 'Пароли не совпадают'
+      valid = false
+    }
+  }
+
+  return valid
+}
+
 function handleSubmit() {
+  if (!validate()) return
+
   emit('submit', {
-    email: form.email,
+    email: form.email.trim(),
     password: form.password,
     confirmPassword: form.confirmPassword,
-    username: form.username,
+    username: form.username.trim(),
   })
 }
 </script>
@@ -53,43 +122,63 @@ function handleSubmit() {
         />
       </NuxtLink>
 
-      <input
-        v-model="form.email"
-        class="modal__input login"
-        type="email"
-        name="email"
-        placeholder="Почта"
-        autocomplete="email"
-      />
+      <div class="modal__field">
+        <input
+          v-model="form.email"
+          class="modal__input login"
+          :class="{ modal__input_error: fieldErrors.email }"
+          type="email"
+          name="email"
+          placeholder="Почта"
+          autocomplete="email"
+          @input="fieldErrors.email = ''"
+        />
+        <span v-if="fieldErrors.email" class="modal__hint">{{ fieldErrors.email }}</span>
+      </div>
 
-      <input
-        v-if="isSignup"
-        v-model="form.username"
-        class="modal__input"
-        type="text"
-        name="username"
-        placeholder="Имя"
-        autocomplete="username"
-      />
+      <div v-if="isSignup" class="modal__field">
+        <input
+          v-model="form.username"
+          class="modal__input"
+          :class="{ modal__input_error: fieldErrors.username }"
+          type="text"
+          name="username"
+          placeholder="Имя"
+          autocomplete="username"
+          @input="fieldErrors.username = ''"
+        />
+        <span v-if="fieldErrors.username" class="modal__hint">{{ fieldErrors.username }}</span>
+      </div>
 
-      <input
-        v-model="form.password"
-        class="modal__input"
-        type="password"
-        name="password"
-        placeholder="Пароль"
-        autocomplete="current-password"
-      />
+      <div class="modal__field">
+        <input
+          v-model="form.password"
+          class="modal__input"
+          :class="{ modal__input_error: fieldErrors.password }"
+          type="password"
+          name="password"
+          placeholder="Пароль"
+          autocomplete="current-password"
+          @input="fieldErrors.password = ''"
+        />
+        <span v-if="fieldErrors.password" class="modal__hint">{{ fieldErrors.password }}</span>
+      </div>
 
-      <input
-        v-if="isSignup"
-        v-model="form.confirmPassword"
-        class="modal__input"
-        type="password"
-        name="confirmPassword"
-        placeholder="Повторите пароль"
-        autocomplete="new-password"
-      />
+      <div v-if="isSignup" class="modal__field">
+        <input
+          v-model="form.confirmPassword"
+          class="modal__input"
+          :class="{ modal__input_error: fieldErrors.confirmPassword }"
+          type="password"
+          name="confirmPassword"
+          placeholder="Повторите пароль"
+          autocomplete="new-password"
+          @input="fieldErrors.confirmPassword = ''"
+        />
+        <span v-if="fieldErrors.confirmPassword" class="modal__hint">
+          {{ fieldErrors.confirmPassword }}
+        </span>
+      </div>
 
       <div class="errorContainer">{{ errorText }}</div>
 
@@ -134,6 +223,17 @@ function handleSubmit() {
   height: auto;
 }
 
+.modal__field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+}
+
+.modal__field:last-of-type {
+  margin-bottom: 20px;
+}
+
 .modal__input {
   width: 100%;
   border-top: none;
@@ -141,7 +241,6 @@ function handleSubmit() {
   border-right: none;
   border-bottom: 1px solid #d0cece;
   padding: 8px 1px;
-  margin-bottom: 30px;
   margin-right: 3px;
   background-color: transparent;
   color: #000000;
@@ -155,6 +254,17 @@ function handleSubmit() {
 
 .modal__input:focus {
   border-bottom-color: #580ea2;
+}
+
+.modal__input_error {
+  border-bottom-color: #ff0000;
+}
+
+.modal__hint {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #ff0000;
 }
 
 .modal__input:-webkit-autofill {
