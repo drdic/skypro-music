@@ -40,6 +40,6 @@ onMounted(async () => {
     :tracks="tracks"
     :loading="!ready"
     :error-message="errorMessage"
-    empty-text="Вы ещё не добавили треки в избранное"
+    empty-text="Нет треков :("
   />
 </template>
