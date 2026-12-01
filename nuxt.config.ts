@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 const rawBaseURL = (process.env.NUXT_APP_BASE_URL || '/').trim()
 const baseURL = rawBaseURL === '/' ? '/' : `${rawBaseURL.replace(/\/+$/, '')}/`
 

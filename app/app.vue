@@ -6,7 +6,7 @@ const route = useRoute()
 const authStore = useAuthStore()
 const catalogStore = useCatalogStore()
 
-const isAuthPage = computed(() => route.meta.layout === 'auth')
+const isAuthPage = computed(() => route.meta.authPage === true)
 
 const pageTitle = computed(() => {
   const title = route.meta.title
@@ -47,16 +47,12 @@ onMounted(() => {
         <main v-if="!isAuthPage" class="main">
           <Navbar />
           <div class="main__centerblock">
-            <NuxtLayout>
-              <NuxtPage />
-            </NuxtLayout>
+            <NuxtPage />
           </div>
           <MainSidebar />
         </main>
         <div v-else class="containerEnter">
-          <NuxtLayout>
-            <NuxtPage />
-          </NuxtLayout>
+          <NuxtPage />
         </div>
         <PlayerBar v-show="!isAuthPage" />
         <footer v-if="!isAuthPage" class="footer"></footer>

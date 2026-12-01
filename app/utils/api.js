@@ -1,4 +1,4 @@
-export const API_BASE = 'https://webdev-music-003b5b991590.herokuapp.com'
+const API_BASE = 'https://webdev-music-003b5b991590.herokuapp.com'
 
 const DEFAULT_ERROR = 'Не удалось выполнить запрос. Попробуйте позже.'
 
