@@ -2,6 +2,8 @@
 
 Курсовая работа курса «Продвинутый Vue» — музыкальный сервис на Nuxt 4.
 
+Демо: https://drdic.github.io/skypro-music/
+
 ## Стек
 
 - Nuxt 4 (Vue 3, Vite)
