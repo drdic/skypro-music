@@ -57,7 +57,8 @@ export function useAudioPlayer() {
     playerStore.setProgress(duration ? (currentTime / duration) * 100 : 0)
 
     if (!audio.paused && !audio.ended) {
-      frameId = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateProgress) : null
+      frameId =
+        typeof requestAnimationFrame === 'function' ? requestAnimationFrame(updateProgress) : null
     } else {
       frameId = null
     }
@@ -246,7 +247,9 @@ export function useAudioPlayer() {
     objectUrl = URL.createObjectURL(mediaSource)
     audio.src = objectUrl
 
-    await new Promise((resolve) => mediaSource.addEventListener('sourceopen', resolve, { once: true }))
+    await new Promise((resolve) =>
+      mediaSource.addEventListener('sourceopen', resolve, { once: true }),
+    )
     if (token !== streamToken) return
 
     sourceBuffer = mediaSource.addSourceBuffer('audio/mpeg')

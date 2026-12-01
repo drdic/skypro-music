@@ -34,7 +34,13 @@ export function filterTracks(tracks, filters) {
     .toLowerCase()
 
   const result = (tracks || []).filter((track) => {
-    if (query && !String(track.name || '').toLowerCase().includes(query)) return false
+    if (
+      query &&
+      !String(track.name || '')
+        .toLowerCase()
+        .includes(query)
+    )
+      return false
 
     if (filters.authors.length && !filters.authors.includes(getAuthor(track))) return false
 

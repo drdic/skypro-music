@@ -14,9 +14,7 @@ const pageTitle = computed(() => {
 })
 
 const pageDescription = computed(() =>
-  isAuthPage.value
-    ? 'Вход и регистрация в Skypro.Music'
-    : 'Слушайте музыку онлайн в Skypro.Music',
+  isAuthPage.value ? 'Вход и регистрация в Skypro.Music' : 'Слушайте музыку онлайн в Skypro.Music',
 )
 
 useHead(() => ({

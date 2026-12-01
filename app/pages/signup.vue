@@ -72,10 +72,5 @@ async function handleSubmit(payload) {
 </script>
 
 <template>
-  <AuthForm
-    mode="signup"
-    :loading="loading"
-    :error-message="errorMessage"
-    @submit="handleSubmit"
-  />
+  <AuthForm mode="signup" :loading="loading" :error-message="errorMessage" @submit="handleSubmit" />
 </template>

@@ -2,7 +2,6 @@
 definePageMeta({
   title: 'Страница не найдена',
 })
-
 </script>
 
 <template>

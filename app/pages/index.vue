@@ -20,10 +20,5 @@ const errorMessage = computed(() =>
 </script>
 
 <template>
-  <TrackSection
-    title="Треки"
-    :tracks="tracks"
-    :loading="isLoading"
-    :error-message="errorMessage"
-  />
+  <TrackSection title="Треки" :tracks="tracks" :loading="isLoading" :error-message="errorMessage" />
 </template>

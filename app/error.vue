@@ -9,7 +9,9 @@ const props = defineProps({
 })
 
 const statusCode = computed(() => props.error?.statusCode || 500)
-const message = computed(() => props.error?.message || props.error?.statusMessage || 'Что-то пошло не так')
+const message = computed(
+  () => props.error?.message || props.error?.statusMessage || 'Что-то пошло не так',
+)
 
 useHead({
   title: `Ошибка ${statusCode.value} | Skypro.Music`,
