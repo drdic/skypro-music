@@ -1,10 +1,12 @@
 <script setup>
 import { useAuthStore } from '~/stores/auth.js'
 import { useCatalogStore } from '~/stores/catalog.js'
+import { useNotifications } from '~/composables/useNotifications.js'
 
 const route = useRoute()
 const authStore = useAuthStore()
 const catalogStore = useCatalogStore()
+const { notify } = useNotifications()
 
 const isAuthPage = computed(() => route.meta.authPage === true)
 
@@ -30,11 +32,15 @@ useHead(() => ({
   ],
 }))
 
-onMounted(() => {
+onMounted(async () => {
   authStore.init()
 
-  if (authStore.isAuthorized) {
-    catalogStore.fetchFavorites()
+  if (!authStore.isAuthorized) return
+
+  await catalogStore.fetchFavorites()
+
+  if (catalogStore.error) {
+    notify('Не удалось загрузить избранные треки')
   }
 })
 </script>
