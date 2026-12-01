@@ -48,8 +48,12 @@ export const useCatalogStore = defineStore('catalog', {
     },
 
     async fetchCollection(id) {
-      const response = await request(`/catalog/selection/${id}/`)
-      return response?.data || null
+      try {
+        const response = await request(`/catalog/selection/${id}/`)
+        return response?.data || null
+      } catch (error) {
+        throw new Error(error.message || 'Не удалось загрузить подборку')
+      }
     },
 
     async fetchCollectionTracks(id) {
@@ -89,15 +93,22 @@ export const useCatalogStore = defineStore('catalog', {
 
     async toggleFavorite(trackId) {
       const authStore = useAuthStore()
-      const method = this.isFavorite(trackId) ? 'DELETE' : 'POST'
+      const wasFavorite = this.isFavorite(trackId)
+      const method = wasFavorite ? 'DELETE' : 'POST'
+      const previous = this.favorites
 
-      await authStore.authorizedRequest(`/catalog/track/${trackId}/favorite/`, { method })
-
-      if (method === 'DELETE') {
+      if (wasFavorite) {
         this.favorites = this.favorites.filter((track) => track._id !== trackId)
       } else {
         const track = this.tracks.find((item) => item._id === trackId)
-        if (track) this.favorites = [...this.favorites, track]
+        this.favorites = track ? [...this.favorites, track] : this.favorites
+      }
+
+      try {
+        await authStore.authorizedRequest(`/catalog/track/${trackId}/favorite/`, { method })
+      } catch (error) {
+        this.favorites = previous
+        throw error
       }
     },
   },

@@ -12,11 +12,12 @@ const { data, pending, error } = await useAsyncData('tracks', () => catalogStore
 
 const tracks = computed(() => data.value || [])
 const isLoading = computed(() => pending.value && !tracks.value.length)
-const errorMessage = computed(() =>
-  error.value || catalogStore.error
-    ? 'Не удалось загрузить треки. Попробуйте обновить страницу.'
-    : '',
-)
+const errorMessage = computed(() => {
+  if (error.value || catalogStore.error) {
+    return 'Не удалось загрузить треки. Попробуйте обновить страницу.'
+  }
+  return ''
+})
 </script>
 
 <template>
