@@ -179,7 +179,7 @@ onBeforeUnmount(() => {
 
             <div class="trackPlay__likeDis">
               <button
-                class="trackPlay__like btnIcon"
+                class="trackPlay__like"
                 :class="{ trackPlay__like_active: isFavorite }"
                 type="button"
                 :aria-pressed="isFavorite"
@@ -474,7 +474,8 @@ onBeforeUnmount(() => {
   stroke: var(--color-accent);
 }
 
-.trackPlay__like_active .trackPlay__likeSvg {
+.trackPlay__like_active .trackPlay__likeSvg,
+.trackPlay__like_active:hover .trackPlay__likeSvg {
   fill: var(--color-accent);
   stroke: var(--color-accent);
 }
@@ -533,22 +534,6 @@ onBeforeUnmount(() => {
 
 .btn {
   cursor: pointer;
-}
-
-.btnIcon:hover svg {
-  fill: transparent;
-  stroke: var(--color-icon-hover);
-  cursor: pointer;
-}
-
-.btnIcon:active svg {
-  fill: transparent;
-  stroke: var(--color-text-primary);
-  cursor: pointer;
-}
-
-.btnIcon:active .trackPlay__likeSvg {
-  stroke: var(--color-text-primary);
 }
 
 @media screen and (max-width: 900px) {
