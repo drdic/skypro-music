@@ -1,6 +1,6 @@
-const baseURL = typeof __APP_BASE_URL__ === 'string' ? __APP_BASE_URL__.trim() : '/'
+const DEFAULT_BASE_URL = __APP_BASE_URL__
 
-export function publicPath(path) {
+export function publicPath(path, baseURL = DEFAULT_BASE_URL) {
   return `${baseURL.replace(/\/+$/, '')}/${path.replace(/^\//, '')}`
 }
 

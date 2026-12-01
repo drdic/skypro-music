@@ -3,10 +3,6 @@ definePageMeta({
   title: 'Страница не найдена',
 })
 
-useHead({
-  title: 'Страница не найдена | Skypro.Music',
-  meta: [{ name: 'description', content: 'Такой страницы нет в Skypro.Music' }],
-})
 </script>
 
 <template>

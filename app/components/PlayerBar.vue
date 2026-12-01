@@ -189,11 +189,15 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+    <audio ref="audioRef" preload="metadata"></audio>
   </div>
-  <audio ref="audioRef" preload="metadata"></audio>
 </template>
 
 <style scoped>
+.bar audio {
+  display: none;
+}
+
 .bar {
   position: sticky;
   bottom: 0;

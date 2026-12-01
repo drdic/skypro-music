@@ -1,6 +1,9 @@
 export function formatDuration(seconds) {
-  const minutes = Math.floor(seconds / 60)
-  const restSeconds = seconds % 60
+  if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) return ''
+
+  const total = Math.floor(seconds)
+  const minutes = Math.floor(total / 60)
+  const restSeconds = total % 60
   return `${minutes}:${String(restSeconds).padStart(2, '0')}`
 }
 

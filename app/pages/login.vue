@@ -8,11 +8,6 @@ definePageMeta({
   title: 'Вход',
 })
 
-useHead({
-  title: 'Вход | Skypro.Music',
-  meta: [{ name: 'description', content: 'Вход в личный кабинет Skypro.Music' }],
-})
-
 const router = useRouter()
 const authStore = useAuthStore()
 

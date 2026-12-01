@@ -1,25 +1,18 @@
 import { defineStore } from 'pinia'
 import { request } from '~/utils/api.js'
-import {
-  clearTokens,
-  readTokens,
-  readUser,
-  saveTokens,
-  saveUser,
-} from '~/utils/storage.js'
+import { clearTokens, readTokens, saveTokens } from '~/utils/storage.js'
+import { useUserStore } from '~/stores/user.js'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     access: '',
     refresh: '',
-    user: null,
     loading: false,
     error: '',
   }),
 
   getters: {
     isAuthorized: (state) => Boolean(state.access),
-    userName: (state) => state.user?.username || state.user?.email || '',
   },
 
   actions: {
@@ -27,18 +20,13 @@ export const useAuthStore = defineStore('auth', {
       const tokens = readTokens()
       this.access = tokens.access
       this.refresh = tokens.refresh
-      this.user = readUser()
+      useUserStore().restore()
     },
 
     setTokens(access, refresh) {
       this.access = access || ''
       this.refresh = refresh || ''
       saveTokens(this.access, this.refresh)
-    },
-
-    setUser(user) {
-      this.user = user || null
-      saveUser(this.user)
     },
 
     async login(email, password) {
@@ -55,7 +43,7 @@ export const useAuthStore = defineStore('auth', {
           body: { email, password },
         })
 
-        this.setUser(user)
+        useUserStore().save(user)
         this.setTokens(tokens.access, tokens.refresh)
         return true
       } catch (error) {
@@ -119,8 +107,8 @@ export const useAuthStore = defineStore('auth', {
     logout() {
       this.access = ''
       this.refresh = ''
-      this.user = null
       clearTokens()
+      useUserStore().clear()
     },
   },
 })
