@@ -1,0 +1,1 @@
+import{c as e,u as t}from"./Jh_AXTNg.js";import{t as n}from"./G-51kJi4.js";var r=e(()=>{let e=n();if(e.access||e.init(),!e.isAuthorized)return t(`/login`)});export{r as default};
