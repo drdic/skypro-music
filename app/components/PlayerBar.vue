@@ -451,7 +451,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin-left: 26%;
+  margin-left: 40px;
 }
 
 .trackPlay__like {
