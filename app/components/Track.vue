@@ -218,16 +218,20 @@ const albumName = computed(() => {
 }
 
 .track__time {
-  flex: 0 0 auto;
+  flex: 0 0 70px;
+  width: 70px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
 .track__timeLike {
+  flex: 0 0 14px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 14px;
   padding: 0;
-  margin-right: 17px;
   background-color: transparent;
   border: none;
 }
