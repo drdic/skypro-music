@@ -2,9 +2,15 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { publicPath } from '~/utils/publicPath.js'
 import { usePlayerStore } from '~/stores/player.js'
+import { useCatalogStore } from '~/stores/catalog.js'
+import { useAuthStore } from '~/stores/auth.js'
 import { useAudioPlayer } from '~/composables/useAudioPlayer.js'
+import { useNotifications } from '~/composables/useNotifications.js'
 
 const playerStore = usePlayerStore()
+const catalogStore = useCatalogStore()
+const authStore = useAuthStore()
+const { notify } = useNotifications()
 const { initPlayer, destroyPlayer, togglePlay, seekTo, setVolume, nextTrack, prevTrack } =
   useAudioPlayer()
 
@@ -43,6 +49,27 @@ const trackAuthor = computed(() => {
 const hasTrack = computed(() => Boolean(playerStore.currentTrack))
 
 const progressStyle = computed(() => ({ width: `${playerStore.progress}%` }))
+
+const isFavorite = computed(() => {
+  const trackId = playerStore.currentTrack?._id
+  return trackId ? catalogStore.isFavorite(trackId) : false
+})
+
+async function toggleFavorite() {
+  const trackId = playerStore.currentTrack?._id
+  if (!trackId) return
+
+  if (!authStore.isAuthorized) {
+    notify('Войдите, чтобы добавлять треки в избранное', 'info')
+    return
+  }
+
+  try {
+    await catalogStore.toggleFavorite(trackId)
+  } catch (error) {
+    notify(error.message || 'Не удалось изменить избранное', 'error')
+  }
+}
 
 function handleProgressClick(event) {
   if (!playerStore.currentTrack) return
@@ -151,16 +178,18 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="trackPlay__likeDis">
-              <div class="trackPlay__like btnIcon">
+              <button
+                class="trackPlay__like"
+                :class="{ trackPlay__like_active: isFavorite }"
+                type="button"
+                :aria-pressed="isFavorite"
+                :aria-label="isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'"
+                @click="toggleFavorite"
+              >
                 <svg class="trackPlay__likeSvg">
                   <use :href="publicPath('img/icon/sprite.svg#icon-like')"></use>
                 </svg>
-              </div>
-              <div class="trackPlay__dislike btnIcon">
-                <svg class="trackPlay__dislikeSvg">
-                  <use :href="publicPath('img/icon/sprite.svg#icon-dislike')"></use>
-                </svg>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -422,11 +451,15 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin-left: 26%;
+  margin-left: 40px;
 }
 
 .trackPlay__like {
   padding: 5px;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
 }
 
 .trackPlay__likeSvg {
@@ -434,18 +467,17 @@ onBeforeUnmount(() => {
   height: 12px;
   fill: transparent;
   stroke: var(--color-text-secondary);
+  transition: stroke 0.2s ease-in-out;
 }
 
-.trackPlay__dislike {
-  padding: 5px;
-  margin-left: 28.5px;
+.trackPlay__like:hover .trackPlay__likeSvg {
+  stroke: var(--color-accent);
 }
 
-.trackPlay__dislikeSvg {
-  width: 14.34px;
-  height: 13px;
-  fill: transparent;
-  stroke: var(--color-text-secondary);
+.trackPlay__like_active .trackPlay__likeSvg,
+.trackPlay__like_active:hover .trackPlay__likeSvg {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
 }
 
 .volume__content {
@@ -501,25 +533,6 @@ onBeforeUnmount(() => {
 }
 
 .btn {
-  cursor: pointer;
-}
-
-.btnIcon:hover svg {
-  fill: transparent;
-  stroke: var(--color-icon-hover);
-  cursor: pointer;
-}
-
-.btnIcon:active svg {
-  fill: transparent;
-  stroke: var(--color-text-primary);
-  cursor: pointer;
-}
-
-.btnIcon:active .trackPlay__likeSvg,
-.btnIcon:active .trackPlay__dislikeSvg {
-  fill: var(--color-text-secondary);
-  stroke: var(--color-text-primary);
   cursor: pointer;
 }
 

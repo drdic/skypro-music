@@ -62,7 +62,9 @@ function selectSort(option) {
         @click="toggleFilter('author')"
       >
         исполнителю
-        <span v-if="selectedAuthors.length" class="filter__counter">{{ selectedAuthors.length }}</span>
+        <span v-if="selectedAuthors.length" class="filter__counter">{{
+          selectedAuthors.length
+        }}</span>
       </button>
       <div v-show="activeFilter === 'author'" class="filter__dropdown">
         <ul class="filter__list">
@@ -124,7 +126,9 @@ function selectSort(option) {
         @click="toggleFilter('genre')"
       >
         жанру
-        <span v-if="selectedGenres.length" class="filter__counter">{{ selectedGenres.length }}</span>
+        <span v-if="selectedGenres.length" class="filter__counter">{{
+          selectedGenres.length
+        }}</span>
       </button>
       <div v-show="activeFilter === 'genre'" class="filter__dropdown">
         <ul class="filter__list">

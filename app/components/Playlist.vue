@@ -107,8 +107,8 @@ function isFavorite(trackId) {
 }
 
 .col04 {
-  flex: 0 0 auto;
-  width: 60px;
+  flex: 0 0 70px;
+  width: 70px;
   text-align: end;
 }
 

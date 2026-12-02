@@ -29,7 +29,7 @@ const props = defineProps({
   },
   emptyText: {
     type: String,
-    default: 'Треки не найдены',
+    default: 'Нет треков :(',
   },
 })
 

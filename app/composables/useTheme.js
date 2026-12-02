@@ -52,12 +52,6 @@ watch(
 export function useTheme() {
   const isLight = computed(() => theme.value === 'light')
 
-  function setTheme(value) {
-    if (THEMES.includes(value)) {
-      theme.value = value
-    }
-  }
-
   function toggleTheme() {
     theme.value = isLight.value ? 'dark' : 'light'
   }
@@ -65,7 +59,6 @@ export function useTheme() {
   return {
     theme,
     isLight,
-    setTheme,
     toggleTheme,
   }
 }

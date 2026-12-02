@@ -2,13 +2,7 @@ import { computed } from 'vue'
 import { usePlayerStore } from '~/stores/player.js'
 import { useFiltersStore } from '~/stores/filters.js'
 import { useAudioPlayer } from '~/composables/useAudioPlayer.js'
-import {
-  SORT_OPTIONS,
-  getAuthor,
-  getGenres,
-  getYear,
-  sortWithUnknownLast,
-} from '~/utils/tracks.js'
+import { SORT_OPTIONS, getAuthor, getGenres, getYear, sortWithUnknownLast } from '~/utils/tracks.js'
 
 export function useTrackList(tracks) {
   const playerStore = usePlayerStore()

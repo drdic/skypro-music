@@ -4,10 +4,12 @@ import { publicPath } from '~/utils/publicPath.js'
 import { useAuthStore } from '~/stores/auth.js'
 import { useCatalogStore } from '~/stores/catalog.js'
 import { useUserStore } from '~/stores/user.js'
+import { useNotifications } from '~/composables/useNotifications.js'
 
 const authStore = useAuthStore()
 const catalogStore = useCatalogStore()
 const userStore = useUserStore()
+const { notify } = useNotifications()
 
 const isMounted = ref(false)
 
@@ -28,9 +30,14 @@ function playlistCover(collection, index) {
 
 const showAuthorized = computed(() => isMounted.value && authStore.isAuthorized)
 
-onMounted(() => {
+onMounted(async () => {
   isMounted.value = true
-  catalogStore.fetchCollections()
+
+  await catalogStore.fetchCollections()
+
+  if (catalogStore.error) {
+    notify('Не удалось загрузить подборки')
+  }
 })
 </script>
 

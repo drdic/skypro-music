@@ -91,9 +91,7 @@ describe('Track', () => {
     const regular = mount(Track, { props: { track } })
 
     expect(favorite.find('.track__timeLike').classes()).toContain('track__timeLike_active')
-    expect(favorite.find('.track__timeLike').attributes('aria-label')).toBe(
-      'Убрать из избранного',
-    )
+    expect(favorite.find('.track__timeLike').attributes('aria-label')).toBe('Убрать из избранного')
     expect(regular.find('.track__timeLike').classes()).not.toContain('track__timeLike_active')
     expect(regular.find('.track__timeLike').attributes('aria-label')).toBe('Добавить в избранное')
   })

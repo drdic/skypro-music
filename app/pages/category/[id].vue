@@ -53,7 +53,7 @@ const errorMessage = computed(() => {
     :tracks="tracks"
     :loading="pending"
     :error-message="errorMessage"
-    empty-text="В подборке пока нет треков"
+    empty-text="Нет треков :("
   />
 
   <button class="back" type="button" @click="router.push('/')">Вернуться на главную</button>

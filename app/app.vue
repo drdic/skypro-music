@@ -1,12 +1,14 @@
 <script setup>
 import { useAuthStore } from '~/stores/auth.js'
 import { useCatalogStore } from '~/stores/catalog.js'
+import { useNotifications } from '~/composables/useNotifications.js'
 
 const route = useRoute()
 const authStore = useAuthStore()
 const catalogStore = useCatalogStore()
+const { notify } = useNotifications()
 
-const isAuthPage = computed(() => route.meta.layout === 'auth')
+const isAuthPage = computed(() => route.meta.authPage === true)
 
 const pageTitle = computed(() => {
   const title = route.meta.title
@@ -14,9 +16,7 @@ const pageTitle = computed(() => {
 })
 
 const pageDescription = computed(() =>
-  isAuthPage.value
-    ? 'Вход и регистрация в Skypro.Music'
-    : 'Слушайте музыку онлайн в Skypro.Music',
+  isAuthPage.value ? 'Вход и регистрация в Skypro.Music' : 'Слушайте музыку онлайн в Skypro.Music',
 )
 
 useHead(() => ({
@@ -32,11 +32,15 @@ useHead(() => ({
   ],
 }))
 
-onMounted(() => {
+onMounted(async () => {
   authStore.init()
 
-  if (authStore.isAuthorized) {
-    catalogStore.fetchFavorites()
+  if (!authStore.isAuthorized) return
+
+  await catalogStore.fetchFavorites()
+
+  if (catalogStore.error) {
+    notify('Не удалось загрузить избранные треки')
   }
 })
 </script>
@@ -49,16 +53,12 @@ onMounted(() => {
         <main v-if="!isAuthPage" class="main">
           <Navbar />
           <div class="main__centerblock">
-            <NuxtLayout>
-              <NuxtPage />
-            </NuxtLayout>
+            <NuxtPage />
           </div>
           <MainSidebar />
         </main>
         <div v-else class="containerEnter">
-          <NuxtLayout>
-            <NuxtPage />
-          </NuxtLayout>
+          <NuxtPage />
         </div>
         <PlayerBar v-show="!isAuthPage" />
         <footer v-if="!isAuthPage" class="footer"></footer>
